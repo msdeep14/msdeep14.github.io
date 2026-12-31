@@ -68,3 +68,8 @@ The primary goal was to bring a modern, tech-focused aesthetic (a "wow" factor) 
 - **Actions Taken:**
   - Added the podcast card (with episode cover image, collapsible description, and "Listen & Transcript on InfoQ" button) and `data-type="soundcloud"` facade handler in `_includes/speaking.html`.
   - Extended `.watch-overlay` in `_sass/_speaking.scss` to support `<button>` controls and styled `.soundcloud-play-btn`.
+
+## WeAreDevelopers Guest Article Addition
+- **Analysis:** Added a direct `.article-card` in `#articles-section` for the WeAreDevelopers Magazine article (*A Tale of Two Systems: Design and Reality*) instead of creating a one-item intermediate subpage.
+- **Actions Taken:**
+  - Added the `WeAreDevelopers Magazine` card linking directly to `https://www.wearedevelopers.com/magazine/100012-a-tale-of-two-systems-design-and-reality` in `_includes/speaking.html`.
