@@ -206,6 +206,26 @@
 
     <div class="talks-grid">
       <div class="video-card">
+        <div class="media-wrapper" data-type="soundcloud" data-id="2459465601"
+          data-img="https://res.infoq.com/podcasts/evolving-architectures-avoiding-drift-iterating/en/card_header_image/generatedCard-1798444052144.jpg"></div>
+        <div class="video-info">
+          <h3>System Design in AI Native: Evolving Architectures, Avoiding Drift &amp; Iterating</h3>
+          <div class="meta-info">Podcast with: InfoQ (Hosted by Olimpiu Pop)</div>
+          <div class="description collapsed">
+            In this episode, Mandeep Singh explores the evolving role of system design in the AI era. The conversation
+            delves into the iterative nature of software design, emphasising that no architecture is final and systems
+            must adapt to scale, budget, and business needs. Mandeep shares practical insights on avoiding vendor lock-in
+            with battle-tested open-source software, mitigating architecture drift in AI-assisted codebases through
+            automated guardrails and Architecture Decision Records (ADRs), and tackling the challenges of evolving
+            legacy systems.
+          </div>
+          <button class="show-more-btn">Show More</button>
+          <a href="https://www.infoq.com/podcasts/evolving-architectures-avoiding-drift-iterating/"
+            class="download-link" target="_blank" rel="noopener noreferrer"><i class="fa fa-external-link"></i> Listen &amp; Transcript on InfoQ</a>
+        </div>
+      </div>
+
+      <div class="video-card">
         <div class="media-wrapper" data-type="embed" data-id="s7_4lHe2ZXs"></div>
         <div class="video-info">
           <h3>How to approach SYSTEM DESIGN PROBLEMS 2025</h3>
@@ -267,7 +287,7 @@
     });
   });
 
-  // --- Generate media content (embed / preview / image) ---
+  // --- Generate media content (embed / preview / soundcloud / image) ---
   document.querySelectorAll('.media-wrapper').forEach(wrapper => {
     const type = wrapper.dataset.type;
     const id = wrapper.dataset.id;
@@ -292,6 +312,26 @@
             </a>
           </div>
         `;
+    } else if (type === 'soundcloud' && id) {
+      const embedSrc = `https://w.soundcloud.com/player/?url=${encodeURIComponent(`https://api.soundcloud.com/tracks/${id}`)}&color=%230e5ef1&auto_play=true&hide_related=false&show_comments=true&show_user=true&show_reposts=false&visual=true`;
+      wrapper.innerHTML = `
+          ${img ? `<img src="${img}" alt="Podcast Episode Preview" loading="lazy">` : ''}
+          <div class="watch-overlay">
+            <button type="button" class="soundcloud-play-btn" aria-label="Play episode on SoundCloud">
+              <i class="fa fa-soundcloud"></i> Play Episode
+            </button>
+          </div>
+        `;
+      wrapper.querySelector('.soundcloud-play-btn').addEventListener('click', () => {
+        wrapper.innerHTML = `
+          <iframe
+            src="${embedSrc}"
+            allow="autoplay"
+            loading="lazy"
+            title="SoundCloud Podcast Player"
+          ></iframe>
+        `;
+      });
     } else if (type === 'image' && img) {
       wrapper.innerHTML = `<img src="${img}" alt="Session Image">`;
     }

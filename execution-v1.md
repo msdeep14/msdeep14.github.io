@@ -62,3 +62,9 @@ The primary goal was to bring a modern, tech-focused aesthetic (a "wow" factor) 
   - Replaced the affiliate shortlink (`https://oreil.ly/ruQbc`) with the direct URL in `_includes/books.html` to fix the "Access Denied" error.
   - Removed the Dragonfly `.dragonfly` button and added a new `.google-books` button with Google Blue branding in `_sass/_books.scss`.
   - Linked the new Google Books button to the book's Google Books page via its ISBN (`https://books.google.com/books?vid=ISBN9781098146887`).
+
+## InfoQ Podcast Addition
+- **Analysis:** Added the InfoQ podcast episode (*System Design in AI Native: Evolving Architectures, Avoiding Drift & Iterating*, hosted by Olimpiu Pop) to the Podcasts tab. Matched InfoQ's click-to-load SoundCloud facade pattern (`tracks/2459465601`) inside the existing 16:9 `.media-wrapper` grid so the SoundCloud iframe loads only on click and preserves visual alignment with the YouTube podcast cards.
+- **Actions Taken:**
+  - Added the podcast card (with episode cover image, collapsible description, and "Listen & Transcript on InfoQ" button) and `data-type="soundcloud"` facade handler in `_includes/speaking.html`.
+  - Extended `.watch-overlay` in `_sass/_speaking.scss` to support `<button>` controls and styled `.soundcloud-play-btn`.
